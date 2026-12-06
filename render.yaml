@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: conecta-peru-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
