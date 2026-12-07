@@ -1,191 +1,787 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Conecta Perú | Modelos predictivos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta Perú | Inteligencia de Clientes</title>
+
 <style>
-:root{--navy:#172b4d;--blue:#315eea;--cyan:#12a9b7;--bg:#f4f6fa;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--white:#fff}
+:root {
+  --navy:#071a35;
+  --navy2:#102b50;
+  --blue:#1765e8;
+  --cyan:#25c8dc;
+  --teal:#16b8a6;
+  --bg:#edf3fc;
+  --white:#ffffff;
+  --ink:#14213d;
+  --muted:#64748b;
+  --line:#dce5f1;
+  --shadow:0 10px 28px rgba(17,39,75,.10);
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
-header{background:var(--navy);color:white;padding:18px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{font-size:19px;font-weight:800;letter-spacing:.4px}
-.brand small{display:block;font-size:10px;font-weight:400;color:#bdcbe0;margin-top:4px}
-.status{font-size:11px;color:#c9f5e6}
-nav{background:white;border-bottom:1px solid var(--line);padding:0 max(12px,calc((100% - 1120px)/2));display:flex;gap:5px;overflow-x:auto}
-nav button{border:0;background:transparent;padding:15px 14px;color:#526078;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer;border-bottom:3px solid transparent}
-nav button.active{color:var(--blue);border-color:var(--blue)}
-main{max-width:1120px;margin:22px auto;padding:0 18px}
-.intro{background:linear-gradient(110deg,#1d3761,#315eea);color:white;border-radius:14px;padding:24px 26px;margin-bottom:20px}
-.intro h1{font-size:23px;margin:0 0 8px}
-.intro p{font-size:13px;line-height:1.6;color:#e2eaff;margin:0;max-width:750px}
+
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 90% 10%,#d9eaff 0,transparent 30%),
+    var(--bg);
+}
+
+/* ENCABEZADO */
+
+header{
+  background:linear-gradient(110deg,#06162d,#102b50);
+  color:white;
+  padding:17px 4%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  box-shadow:0 5px 20px #071a3540;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-icon{
+  width:40px;
+  height:40px;
+  border:1px solid #39cde2;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#4bd9e9;
+  font-size:23px;
+  box-shadow:0 0 15px #25c8dc55;
+}
+
+.brand h1{
+  margin:0;
+  font-size:22px;
+  letter-spacing:1px;
+}
+
+.brand small{
+  display:block;
+  color:#91d9e8;
+  font-size:12px;
+  margin-top:4px;
+}
+
+.status{
+  padding:9px 15px;
+  border:1px solid #27cba6;
+  border-radius:25px;
+  color:#b8f9e7;
+  background:#0e423e55;
+  font-size:12px;
+  box-shadow:0 0 15px #16b8a655;
+}
+
+/* NAVEGACIÓN */
+
+nav{
+  display:flex;
+  justify-content:flex-end;
+  gap:5px;
+  padding:0 4%;
+  background:linear-gradient(100deg,#102544,#1a3157);
+  overflow-x:auto;
+  border-bottom:1px solid #355274;
+  box-shadow:0 7px 18px #10254430;
+}
+
+nav button{
+  border:0;
+  background:transparent;
+  color:#d5e2f2;
+  padding:16px 18px;
+  font-size:13px;
+  cursor:pointer;
+  white-space:nowrap;
+  border-bottom:3px solid transparent;
+  transition:.2s;
+}
+
+nav button:hover{
+  color:white;
+  background:#ffffff12;
+}
+
+nav button.active{
+  color:white;
+  background:linear-gradient(120deg,#1684e8,#24c7dc);
+  border-radius:14px 14px 0 0;
+  border-bottom-color:#8cf4ff;
+  box-shadow:0 0 18px #24c7dc70;
+}
+
+/* CONTENIDO */
+
+main{
+  max-width:1250px;
+  margin:30px auto;
+  padding:0 22px;
+}
+
 .page{display:none}
 .page.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:18px}
-.card{cursor:pointer;display:flex;gap:14px;align-items:flex-start}
-.card:hover{border-color:#a9bdfd;box-shadow:0 5px 16px #1e3a8a10}
-.icon{width:38px;height:38px;display:grid;place-items:center;border-radius:10px;background:#edf2ff;color:var(--blue);font-weight:800;font-size:17px;flex:none}
-.card h3{font-size:14px;margin:1px 0 6px}
-.card p,.muted{font-size:12px;color:var(--muted);line-height:1.55;margin:0}
-h2{font-size:19px;margin:0 0 5px}
-.sub{font-size:12px;color:var(--muted);margin:0 0 15px}
-.workspace{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:start}
-.formgrid{border:0;padding:0;background:transparent;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
-label{display:block;font-size:12px;font-weight:700;color:#334155;margin-bottom:6px}
-input,select{width:100%;min-height:40px;padding:9px 11px;border:1px solid #d5deeb;border-radius:9px;background:#fbfdff;font-size:13px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #315eea18;background:#fff}
-.actions{display:flex;gap:10px;margin-top:17px}
-.btn{border:0;border-radius:9px;padding:11px 17px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-1px);box-shadow:0 5px 12px #172b4d18}
-.primary{background:var(--blue);color:white}
-.secondary{background:#eef2f7;color:#334155}
-.result{display:flex;flex-direction:column;justify-content:flex-start;padding:19px;min-height:190px;border-top:3px solid var(--cyan);box-shadow:0 4px 15px #172b4d08}
-.placeholder{text-align:center;color:var(--muted);font-size:12px;padding:25px 12px}
-.value{font-size:30px;font-weight:800;color:var(--navy);margin:9px 0 3px;letter-spacing:-1px}
-.pill{display:inline-block;padding:6px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#eaf0ff;color:#315eea;width:max-content}
+
+.intro{
+  position:relative;
+  overflow:hidden;
+  color:white;
+  padding:30px;
+  border-radius:17px;
+  margin-bottom:27px;
+  background:linear-gradient(110deg,#173c91,#0875e8,#078bdc);
+  box-shadow:0 12px 25px #1765e840;
+}
+
+.intro:after{
+  content:"";
+  position:absolute;
+  width:270px;
+  height:270px;
+  border:1px solid #ffffff25;
+  border-radius:50%;
+  right:-70px;
+  top:-120px;
+  box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06;
+}
+
+.intro h2{
+  margin:0 0 10px;
+  font-size:27px;
+}
+
+.intro p{
+  max-width:750px;
+  margin:0;
+  line-height:1.7;
+  color:#e1efff;
+  font-size:14px;
+}
+
+.section-title{
+  font-size:21px;
+  margin:0 0 7px;
+}
+
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 20px;
+}
+
+.page-title{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+
+.page-title .symbol{
+  font-size:28px;
+  color:var(--blue);
+}
+
+.page-title h2{
+  margin:0;
+  font-size:24px;
+}
+
+.page-title p{
+  margin:5px 0 0;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* TARJETAS DE INICIO */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.card{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:21px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:.2s;
+}
+
+.card:hover{
+  transform:translateY(-4px);
+  border-color:#6eb9fa;
+  box-shadow:0 13px 27px #1765e825;
+}
+
+.card-icon{
+  width:48px;
+  height:48px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:17px;
+  font-weight:800;
+  border-radius:14px;
+  background:linear-gradient(135deg,#1765e8,#25c8dc);
+  box-shadow:0 5px 12px #1765e840;
+}
+
+.card:nth-child(4) .card-icon,
+.card:nth-child(5) .card-icon{
+  background:linear-gradient(135deg,#6549d8,#198ce8);
+}
+
+.card h3{
+  margin:0 0 7px;
+  font-size:15px;
+}
+
+.card p{
+  color:var(--muted);
+  margin:0;
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* FORMULARIOS */
+
+.workspace{
+  display:grid;
+  grid-template-columns:1.12fr .88fr;
+  gap:20px;
+  align-items:start;
+}
+
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px;
+  box-shadow:var(--shadow);
+}
+
+.result{
+  min-height:225px;
+  border-top:5px solid var(--teal);
+  background:linear-gradient(145deg,#ffffff,#f3f9ff);
+}
+
+.result-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:18px;
+  font-weight:800;
+  margin-bottom:7px;
+}
+
+.muted{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+  margin:0;
+}
+
+.formgrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px 17px;
+  margin-top:23px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+  color:#24344f;
+}
+
+input,select{
+  width:100%;
+  min-height:43px;
+  padding:10px 12px;
+  border:1px solid #bdcadd;
+  border-radius:11px;
+  background:#f5f8fd;
+  color:var(--ink);
+  font-size:14px;
+  outline:none;
+  transition:.2s;
+}
+
+input:focus,select:focus{
+  border-color:var(--blue);
+  background:white;
+  box-shadow:0 0 0 3px #1765e820;
+}
+
+.actions{
+  margin-top:22px;
+}
+
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:13px 20px;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 7px 15px #1765e830;
+}
+
+.primary{
+  color:white;
+  background:linear-gradient(110deg,#1765e8,#168fe8);
+}
+
+/* RESULTADOS */
+
+.placeholder{
+  text-align:center;
+  color:var(--muted);
+  padding:45px 15px;
+  font-size:13px;
+  line-height:1.6;
+}
+
+.pill{
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:25px;
+  font-size:12px;
+  font-weight:700;
+  background:#d9f6f0;
+  color:#087c70;
+}
+
 .high{background:#fee2e2;color:#b91c1c}
 .medium{background:#fef3c7;color:#92400e}
 .low{background:#dcfce7;color:#166534}
-.note{background:#f3f6fb;border:1px solid #e6edf6;padding:11px 13px;border-radius:10px;font-size:12px;line-height:1.65;margin-top:12px}
-.prob-label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-top:12px}
-.prob-track{height:10px;background:#e8edf5;border-radius:99px;overflow:hidden;margin-top:7px}
-.prob-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f5c451,#e59a23)}
-.result-heading{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:5px}
-.metricgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
-.metric{background:#f1f5f9;padding:11px;border-radius:8px}
-.metric span{display:block;font-size:10px;color:var(--muted)}
-.metric b{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
-.modelmetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}
-.modelmetrics>.panel{box-shadow:0 3px 12px #172b4d08}
-.modelmetrics h3{color:var(--navy);font-size:14px;margin:0 0 5px}
-.modelmetrics .muted{margin-bottom:8px}
-table{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
-td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:10px}
-.notice{margin-top:18px;padding:11px 13px;border-radius:8px;background:#fff7df;color:#795b16;font-size:11px;line-height:1.5}
-footer{text-align:center;color:#94a3b8;font-size:10px;padding:25px}
-.apirow{display:flex;gap:8px;max-width:680px;margin-top:12px}
-.apirow input{flex:1}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
-main{margin:18px auto}
-.workspace{grid-template-columns:1fr}
-.cards,.modelmetrics{grid-template-columns:1fr}
-.intro{padding:20px}
-.intro h1{font-size:20px}
-.formgrid{gap:12px}
-.result{min-height:160px}
+
+.value{
+  font-size:43px;
+  font-weight:850;
+  letter-spacing:-2px;
+  color:#102b50;
+  margin:17px 0 5px;
 }
-@media(max-width:460px){
-.formgrid{grid-template-columns:1fr}
-.metricgrid{grid-template-columns:1fr 1fr}
-header{padding:14px 16px}
+
+.note{
+  margin-top:17px;
+  padding:15px;
+  background:#eaf1fb;
+  border:1px solid #d4e0f0;
+  border-left:4px solid var(--teal);
+  border-radius:11px;
+  font-size:13px;
+  line-height:1.8;
+}
+
+.prob-label{
+  display:flex;
+  justify-content:space-between;
+  margin-top:18px;
+  font-size:12px;
+  color:var(--muted);
+}
+
+.prob-track{
+  height:11px;
+  margin-top:8px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#e1e9f4;
+}
+
+.prob-fill{
+  height:100%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#f4bf45,#ed8b2b);
+}
+
+/* MÉTRICAS */
+
+.metricgrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:17px;
+}
+
+.metric{
+  padding:15px;
+  border:1px solid #e0e8f3;
+  border-radius:12px;
+  background:#edf3fa;
+  min-width:0;
+}
+
+.metric span{
+  display:block;
+  color:#52647e;
+  font-size:11px;
+  line-height:1.4;
+}
+
+.metric b{
+  display:block;
+  color:#101e39;
+  font-size:21px;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+}
+
+.modelmetrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+  margin-top:20px;
+}
+
+.modelmetrics>.panel{
+  padding:20px;
+}
+
+.modelmetrics h3{
+  margin:0 0 8px;
+  color:#102b50;
+  font-size:17px;
+}
+
+.modelmetrics .metricgrid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+
+.modelmetrics .metric b{
+  font-size:18px;
+}
+
+.modelmetrics .muted{
+  margin-bottom:8px;
+}
+
+.notice{
+  padding:15px;
+  margin-top:17px;
+  border-radius:12px;
+  background:#e8f3ff;
+  border-left:4px solid #2878db;
+  color:#36516f;
+  font-size:12px;
+  line-height:1.7;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  margin-top:12px;
+}
+
+td,th{
+  padding:10px;
+  text-align:left;
+  border-bottom:1px solid var(--line);
+}
+
+th{color:var(--muted)}
+
+footer{
+  text-align:center;
+  padding:28px 15px;
+  color:#8292a9;
+  font-size:11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace{grid-template-columns:1fr}
+}
+
+@media(max-width:650px){
+  header{padding:15px}
+  .brand h1{font-size:17px}
+  .status{font-size:10px;padding:7px 9px}
+  nav{padding:0 8px}
+  nav button{padding:14px 12px;font-size:12px}
+  main{padding:0 13px;margin:20px auto}
+  .intro{padding:22px}
+  .intro h2{font-size:22px}
+  .cards{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .formgrid{gap:13px}
+  .metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modelmetrics{grid-template-columns:1fr}
+}
+
+@media(max-width:400px){
+  .formgrid{grid-template-columns:1fr}
+  .metricgrid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="brand">CONECTA PERÚ<small>Plataforma de análisis de clientes</small></div>
-<div class="status" id="apiStatus">● Comprobando API...</div>
+  <div class="brand">
+    <div class="brand-icon">✥</div>
+    <div>
+      <h1>CONECTA PERÚ</h1>
+      <small>Plataforma de análisis de clientes</small>
+    </div>
+  </div>
+  <div class="status" id="apiStatus">● Comprobando API...</div>
 </header>
 
 <nav>
-<button class="active" data-page="inicio">Inicio</button>
-<button data-page="clasificacion">Clasificación</button>
-<button data-page="regresion">Regresión</button>
-<button data-page="clustering">Clustering</button>
-<button data-page="arbol">Árbol de decisión</button>
-<button data-page="metricas">Métricas</button>
+  <button class="active" data-page="inicio">Inicio</button>
+  <button data-page="clasificacion">Clasificación</button>
+  <button data-page="regresion">Regresión</button>
+  <button data-page="clustering">Clustering</button>
+  <button data-page="arbol">Árbol de decisión</button>
+  <button data-page="metricas">Métricas</button>
 </nav>
 
 <main>
 
+<!-- INICIO -->
+
 <section class="page active" id="page-inicio">
-<div class="intro">
-<h1>Conecta Perú</h1>
-<p>Plataforma de análisis de clientes mediante cuatro modelos de Machine Learning. Selecciona un modelo para evaluar un cliente y consulta los resultados de entrenamiento y prueba.</p>
-</div>
-<h2>Selecciona un modelo</h2>
-<p class="sub">Cuatro herramientas de análisis disponibles en la plataforma.</p>
-<div class="cards">
-<div class="card" data-go="clasificacion"><div class="icon">01</div><div><h3>Clasificación</h3><p>Random Forest · Predicción de abandono.</p></div></div>
-<div class="card" data-go="regresion"><div class="icon">02</div><div><h3>Regresión</h3><p>Random Forest · Estimación de facturación.</p></div></div>
-<div class="card" data-go="clustering"><div class="icon">03</div><div><h3>Clustering</h3><p>K-Means · Segmentación de clientes.</p></div></div>
-<div class="card" data-go="arbol"><div class="icon">04</div><div><h3>Árbol de decisión</h3><p>Clasificación interpretable del abandono.</p></div></div>
-<div class="card" data-go="metricas"><div class="icon">05</div><div><h3>Resultados y métricas</h3><p>Error de entrenamiento, error de prueba y características de cada modelo.</p></div></div>
-<div class="card"><div class="icon">06</div><div><h3>Base de datos</h3><p>15 000 registros y 18 columnas para el caso académico.</p></div></div>
-</div>
+
+  <div class="intro">
+    <h2>Conecta Perú</h2>
+    <p>
+      Plataforma de análisis de clientes mediante cuatro modelos de
+      Machine Learning. Evalúa perfiles, predice el abandono,
+      estima facturación y descubre segmentos de clientes.
+    </p>
+  </div>
+
+  <h2 class="section-title">Selecciona un modelo</h2>
+  <p class="sub">Herramientas inteligentes disponibles en la plataforma.</p>
+
+  <div class="cards">
+
+    <div class="card" data-go="clasificacion">
+      <div class="card-icon">01</div>
+      <div>
+        <h3>Clasificación</h3>
+        <p>Random Forest · Predicción de abandono de clientes.</p>
+      </div>
+    </div>
+
+    <div class="card" data-go="regresion">
+      <div class="card-icon">02</div>
+      <div>
+        <h3>Regresión</h3>
+        <p>Random Forest · Estimación de la factura mensual.</p>
+      </div>
+    </div>
+
+    <div class="card" data-go="clustering">
+      <div class="card-icon">03</div>
+      <div>
+        <h3>Clustering</h3>
+        <p>K-Means · Segmentación de clientes en cuatro grupos.</p>
+      </div>
+    </div>
+
+    <div class="card" data-go="arbol">
+      <div class="card-icon">04</div>
+      <div>
+        <h3>Árbol de decisión</h3>
+        <p>Clasificación interpretable del riesgo de abandono.</p>
+      </div>
+    </div>
+
+    <div class="card" data-go="metricas">
+      <div class="card-icon">05</div>
+      <div>
+        <h3>Resultados y métricas</h3>
+        <p>Evaluación del entrenamiento y prueba de los modelos.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">06</div>
+      <div>
+        <h3>Base de datos</h3>
+        <p>15 000 registros y 18 columnas para el caso académico.</p>
+      </div>
+    </div>
+
+  </div>
 </section>
+
+<!-- CLASIFICACIÓN -->
 
 <section class="page" id="page-clasificacion">
-<h2>Clasificación · Random Forest</h2>
-<p class="sub">Predicción de abandono de clientes.</p>
-<div class="workspace">
-<div class="panel">
-<div class="result-heading">Datos del cliente</div>
-<p class="muted">Completa los campos para realizar la evaluación.</p>
-<form id="form-rf" class="formgrid"></form>
-<div class="actions"><button type="button" class="btn primary" onclick="run('classification')">Predecir abandono</button></div>
-</div>
-<div class="panel result" id="result-classification"><div class="placeholder">El resultado aparecerá aquí después de la predicción.</div></div>
-</div>
+
+  <div class="page-title">
+    <div class="symbol">◈</div>
+    <div>
+      <h2>Clasificación · Random Forest</h2>
+      <p>Predicción de abandono de clientes.</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="result-heading">Datos del cliente <span>▤</span></div>
+      <p class="muted">Completa los campos para realizar la evaluación.</p>
+      <form id="form-rf" class="formgrid"></form>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="run('classification')">Predecir abandono →</button>
+      </div>
+    </div>
+
+    <div class="panel result" id="result-classification">
+      <div class="placeholder">El resultado de la predicción aparecerá aquí.</div>
+    </div>
+  </div>
 </section>
+
+<!-- REGRESIÓN -->
 
 <section class="page" id="page-regresion">
-<h2>Regresión · Facturación</h2>
-<p class="sub">Estimación de la factura del próximo mes.</p>
-<div class="workspace">
-<div class="panel">
-<div class="result-heading">Datos del cliente</div>
-<p class="muted">Completa los campos para realizar la evaluación.</p>
-<form id="form-reg" class="formgrid"></form>
-<div class="actions"><button type="button" class="btn primary" onclick="run('regression')">Estimar factura</button></div>
-</div>
-<div class="panel result" id="result-regression"><div class="placeholder">La estimación aparecerá aquí.</div></div>
-</div>
+
+  <div class="page-title">
+    <div class="symbol">⌁</div>
+    <div>
+      <h2>Regresión · Random Forest</h2>
+      <p>Estimación de la factura del próximo mes.</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="result-heading">Datos del cliente <span>▤</span></div>
+      <p class="muted">Completa los campos para estimar la facturación.</p>
+      <form id="form-reg" class="formgrid"></form>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="run('regression')">Estimar factura →</button>
+      </div>
+    </div>
+
+    <div class="panel result" id="result-regression">
+      <div class="placeholder">La estimación de la factura aparecerá aquí.</div>
+    </div>
+  </div>
 </section>
+
+<!-- CLUSTERING -->
 
 <section class="page" id="page-clustering">
-<h2>Clustering · K-Means</h2>
-<p class="sub">Segmentación de clientes en cuatro grupos.</p>
-<div class="workspace">
-<div class="panel">
-<div class="result-heading">Datos del cliente</div>
-<p class="muted">Completa los campos para realizar la evaluación.</p>
-<form id="form-cluster" class="formgrid"></form>
-<div class="actions"><button type="button" class="btn primary" onclick="run('clustering')">Identificar segmento</button></div>
-</div>
-<div class="panel result" id="result-clustering"><div class="placeholder">El segmento aparecerá aquí.</div></div>
-</div>
+
+  <div class="page-title">
+    <div class="symbol">♧</div>
+    <div>
+      <h2>Clustering · K-Means</h2>
+      <p>Segmentación de clientes en cuatro grupos.</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="result-heading">Datos del cliente <span>▤</span></div>
+      <p class="muted">Completa los campos para identificar el segmento.</p>
+      <form id="form-cluster" class="formgrid"></form>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="run('clustering')">Identificar segmento →</button>
+      </div>
+    </div>
+
+    <div class="panel result" id="result-clustering">
+      <div class="placeholder">El grupo del cliente aparecerá aquí.</div>
+    </div>
+  </div>
 </section>
+
+<!-- ÁRBOL -->
 
 <section class="page" id="page-arbol">
-<h2>Árbol de Decisión</h2>
-<p class="sub">Clasificación del riesgo de abandono.</p>
-<div class="workspace">
-<div class="panel">
-<div class="result-heading">Datos del cliente</div>
-<p class="muted">Completa los campos para realizar la evaluación.</p>
-<form id="form-tree" class="formgrid"></form>
-<div class="actions"><button type="button" class="btn primary" onclick="run('tree')">Evaluar cliente</button></div>
-</div>
-<div class="panel result" id="result-tree"><div class="placeholder">El resultado aparecerá aquí.</div></div>
-</div>
+
+  <div class="page-title">
+    <div class="symbol">⌘</div>
+    <div>
+      <h2>Árbol de decisión</h2>
+      <p>Clasificación interpretable del riesgo de abandono.</p>
+    </div>
+  </div>
+
+  <div class="workspace">
+    <div class="panel">
+      <div class="result-heading">Datos del cliente <span>▤</span></div>
+      <p class="muted">Completa los campos para evaluar al cliente.</p>
+      <form id="form-tree" class="formgrid"></form>
+      <div class="actions">
+        <button class="btn primary" type="button" onclick="run('tree')">Evaluar cliente →</button>
+      </div>
+    </div>
+
+    <div class="panel result" id="result-tree">
+      <div class="placeholder">El resultado de la evaluación aparecerá aquí.</div>
+    </div>
+  </div>
 </section>
 
+<!-- MÉTRICAS -->
+
 <section class="page" id="page-metricas">
-<h2>Métricas de los modelos</h2>
-<p class="sub">Resultados obtenidos durante el entrenamiento y la prueba.</p>
-<div id="metrics" class="panel"><p class="muted">Cargando métricas...</p></div>
-<div class="notice">En clasificación se muestra error = 1 − accuracy; en regresión se reportan MAE, RMSE y R²; para K-Means se utiliza Silhouette, una métrica de agrupamiento.</div>
+
+  <div class="page-title">
+    <div class="symbol">▥</div>
+    <div>
+      <h2>Métricas de los modelos</h2>
+      <p>Resultados obtenidos durante el entrenamiento y la prueba.</p>
+    </div>
+  </div>
+
+  <div id="metrics" class="panel">
+    <p class="muted">Cargando métricas...</p>
+  </div>
+
+  <div class="notice">
+    <b>Interpretación de las métricas:</b>
+    En clasificación se evalúan exactitud, precisión, sensibilidad,
+    F1 y ROC AUC. En regresión se utilizan MAE, RMSE y R².
+    Para K-Means se utiliza el coeficiente Silhouette.
+  </div>
 </section>
 
 </main>
 
-<footer>Conecta Perú · Diseño de Soluciones de Inteligencia Artificial</footer>
+<footer>
+  Conecta Perú · Diseño de Soluciones de Inteligencia Artificial
+</footer>
 
 <script>
 const F=[
@@ -207,182 +803,363 @@ const F=[
 ];
 
 const numeric=[
-'edad','antiguedad_meses','consumo_gb_mes','factura_mensual_soles',
-'reclamos_6m','dias_sin_uso','pagos_atrasados_6m',
-'interrupciones_6m','satisfaccion_1a5'
+'edad','antiguedad_meses','consumo_gb_mes',
+'factura_mensual_soles','reclamos_6m','dias_sin_uso',
+'pagos_atrasados_6m','interrupciones_6m','satisfaccion_1a5'
 ];
 
-// Frontend para Vercel; API alojada en Render.
+// API alojada en Render
 const api='https://conecta-peru-m9s0.onrender.com';
-function endpoint(p){return `${api}${p}`}
+
+function endpoint(p){
+  return `${api}${p}`;
+}
 
 function makeForm(id){
-document.getElementById(id).innerHTML=F.map(([k,l,t,v])=>
-`<div><label>${l}</label>${
-Array.isArray(t)
-?`<select name="${k}">${t.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}</select>`
-:`<input name="${k}" type="number" min="0" step="${String(v).includes('.')?'.1':'1'}" value="${v}">`
-}</div>`).join('');
+  document.getElementById(id).innerHTML=F.map(([k,l,t,v])=>`
+    <div>
+      <label>${l}</label>
+      ${
+        Array.isArray(t)
+        ? `<select name="${k}">
+            ${t.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('')}
+           </select>`
+        : `<input name="${k}" type="number" min="0"
+             step="${String(v).includes('.')?'.1':'1'}"
+             value="${v}">`
+      }
+    </div>
+  `).join('');
 }
 
 ['form-rf','form-reg','form-cluster','form-tree'].forEach(makeForm);
 
 function data(id){
-const form=document.getElementById(id);
-if(!(form instanceof HTMLFormElement))throw Error('No se encontró el formulario del cliente. Actualiza la página.');
-let o=Object.fromEntries(new FormData(form).entries());
-numeric.forEach(k=>o[k]=Number(o[k]));
-return o;
+  const form=document.getElementById(id);
+
+  if(!(form instanceof HTMLFormElement)){
+    throw Error('No se encontró el formulario del cliente. Actualiza la página.');
+  }
+
+  let o=Object.fromEntries(new FormData(form).entries());
+
+  numeric.forEach(k=>o[k]=Number(o[k]));
+
+  return o;
 }
 
 const configs={
-classification:['form-rf','/predict/classification','result-classification'],
-regression:['form-reg','/predict/regression','result-regression'],
-clustering:['form-cluster','/predict/clustering','result-clustering'],
-tree:['form-tree','/predict/decision-tree','result-tree']
+  classification:['form-rf','/predict/classification','result-classification'],
+  regression:['form-reg','/predict/regression','result-regression'],
+  clustering:['form-cluster','/predict/clustering','result-clustering'],
+  tree:['form-tree','/predict/decision-tree','result-tree']
 };
 
 async function run(k){
-let [f,path,rid]=configs[k],box=document.getElementById(rid);
-box.innerHTML='<div class="placeholder">Procesando...</div>';
-try{
-let r=await fetch(endpoint(path),{
-method:'POST',
-headers:{'Content-Type':'application/json'},
-body:JSON.stringify(data(f))
-});
-let d=await r.json();
-if(!r.ok)throw Error(d.detail||'No se pudo generar la predicción');
 
-if(k==='classification'||k==='tree'){
-let cl=d.riesgo==='Alto'?'high':d.riesgo==='Medio'?'medium':'low';
-let pct=Math.max(0,Math.min(100,Number(d.porcentaje)||0));
-box.innerHTML=`
-<div class="result-heading">Resultado de la evaluación</div>
-<span class="pill ${cl}">Riesgo ${d.riesgo}</span>
-<div class="value">${pct.toFixed(1)}%</div>
-<p class="muted">Probabilidad estimada de abandono</p>
-<div class="prob-label"><span>Nivel de probabilidad</span><b>${pct.toFixed(1)}%</b></div>
-<div class="prob-track"><div class="prob-fill" style="width:${pct}%"></div></div>
-<div class="note">
-<b>Resultado:</b> ${d.prediccion?'Posible abandono':'Cliente permanece'}<br>
-<b>Modelo:</b> ${d.modelo}<br>
-<b>Recomendación:</b> ${d.recomendacion||'Realizar seguimiento al cliente.'}
-</div>`;
-}else if(k==='regression'){
-box.innerHTML=`
-<span class="pill">Estimación completada</span>
-<div class="value">S/ ${d.factura_estimada_soles.toFixed(2)}</div>
-<p class="muted">Factura estimada del próximo mes</p>
-<div class="note">Modelo: ${d.modelo}</div>`;
-}else{
-box.innerHTML=`
-<span class="pill">Segmentación completada</span>
-<div class="value">Grupo ${d.segmento}</div>
-<p class="muted">${d.descripcion}</p>
-<div class="note">K-Means organiza los perfiles en ${d.total_segmentos} grupos.</div>`;
+  let [f,path,rid]=configs[k];
+  let box=document.getElementById(rid);
+
+  box.innerHTML='<div class="placeholder">Procesando predicción...</div>';
+
+  try{
+
+    let r=await fetch(endpoint(path),{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(data(f))
+    });
+
+    let d=await r.json();
+
+    if(!r.ok) throw Error(d.detail||'No se pudo generar la predicción');
+
+    if(k==='classification'||k==='tree'){
+
+      let cl=d.riesgo==='Alto'?'high':
+             d.riesgo==='Medio'?'medium':'low';
+
+      let pct=Math.max(0,Math.min(100,Number(d.porcentaje)||0));
+
+      box.innerHTML=`
+        <div class="result-heading">Resultado de la evaluación</div>
+        <span class="pill ${cl}">● Riesgo ${d.riesgo}</span>
+        <div class="value">${pct.toFixed(1)}%</div>
+        <p class="muted">Probabilidad estimada de abandono</p>
+
+        <div class="prob-label">
+          <span>Nivel de probabilidad</span>
+          <b>${pct.toFixed(1)}%</b>
+        </div>
+
+        <div class="prob-track">
+          <div class="prob-fill" style="width:${pct}%"></div>
+        </div>
+
+        <div class="note">
+          <b>Resultado:</b> ${d.prediccion?'Posible abandono':'Cliente permanece'}<br>
+          <b>Modelo:</b> ${d.modelo}<br>
+          <b>Recomendación:</b> ${d.recomendacion||'Realizar seguimiento al cliente.'}
+        </div>
+      `;
+
+    }else if(k==='regression'){
+
+      box.innerHTML=`
+        <span class="pill">✓ Estimación completada</span>
+        <div class="value">S/ ${d.factura_estimada_soles.toFixed(2)}</div>
+        <p class="muted">Factura estimada del próximo mes</p>
+        <div class="note">
+          <b>Modelo:</b> ${d.modelo}
+        </div>
+      `;
+
+    }else{
+
+      box.innerHTML=`
+        <span class="pill">✓ Segmentación completada</span>
+        <div class="value">Grupo ${d.segmento}</div>
+        <p class="muted">${d.descripcion}</p>
+        <div class="note">
+          K-Means organiza los perfiles en ${d.total_segmentos} grupos.
+        </div>
+      `;
+    }
+
+  }catch(e){
+
+    box.innerHTML=`
+      <div class="placeholder">
+        <b>Error en la operación</b><br>
+        ${e.message}
+      </div>
+    `;
+  }
 }
-}catch(e){
-box.innerHTML=`<div class="placeholder">Error: ${e.message}</div>`;
-}
-}
+
+/* NAVEGACIÓN */
 
 function show(name){
-document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-document.getElementById('page-'+name).classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
-if(name==='metricas')loadMetrics();
+
+  document.querySelectorAll('.page').forEach(x=>{
+    x.classList.remove('active');
+  });
+
+  document.getElementById('page-'+name).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(b=>{
+    b.classList.toggle('active',b.dataset.page===name);
+  });
+
+  if(name==='metricas') loadMetrics();
+
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.page));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.querySelectorAll('nav button').forEach(b=>{
+  b.onclick=()=>show(b.dataset.page);
+});
 
-function fmt(v){return typeof v==='number'?v.toFixed(3):v}
+document.querySelectorAll('[data-go]').forEach(b=>{
+  b.onclick=()=>show(b.dataset.go);
+});
+
+/* MÉTRICAS */
+
+function fmt(v){
+  return typeof v==='number'?v.toFixed(3):v;
+}
 
 function metricLabel(k){
-return ({
-accuracy:'Exactitud (Accuracy)',
-error:'Tasa de error (clasificaciones incorrectas)',
-precision:'Precisión',
-recall:'Sensibilidad (Recall)',
-f1:'Puntuación F1',
-roc_auc:'Área bajo la curva ROC',
-mae:'Error absoluto medio (MAE)',
-rmse:'Raíz del error cuadrático medio (RMSE)',
-r2:'Coeficiente de determinación (R²)',
-silhouette:'Coeficiente Silhouette',
-registros_agrupados:'Registros usados para agrupar',
-numero_clusters:'Número de grupos',
-muestras_evaluadas_silhouette:'Muestras usadas para Silhouette',
-registros_evaluados:'Registros de prueba'
-}[k]||k);
+
+  return ({
+    accuracy:'Exactitud (Accuracy)',
+    error:'Tasa de error',
+    precision:'Precisión',
+    recall:'Sensibilidad (Recall)',
+    f1:'Puntuación F1',
+    roc_auc:'Área bajo la curva ROC',
+    mae:'Error absoluto medio (MAE)',
+    rmse:'Raíz del error cuadrático medio (RMSE)',
+    r2:'Coeficiente de determinación (R²)',
+    silhouette:'Coeficiente Silhouette',
+    registros_agrupados:'Registros usados para agrupar',
+    numero_clusters:'Número de grupos',
+    muestras_evaluadas_silhouette:'Muestras usadas para Silhouette',
+    registros_evaluados:'Registros de prueba'
+  })[k]||k;
 }
 
 function metricValue(k,v){
-if(['accuracy','error','precision','recall','f1','roc_auc'].includes(k))return (v*100).toFixed(2)+'%';
-if(['registros_agrupados','numero_clusters','muestras_evaluadas_silhouette','registros_evaluados'].includes(k))return Number(v).toLocaleString('es-PE',{maximumFractionDigits:0});
-return fmt(v);
+
+  if(['accuracy','error','precision','recall','f1','roc_auc'].includes(k)){
+    return (v*100).toFixed(2)+'%';
+  }
+
+  if([
+    'registros_agrupados','numero_clusters',
+    'muestras_evaluadas_silhouette','registros_evaluados'
+  ].includes(k)){
+    return Number(v).toLocaleString('es-PE',{maximumFractionDigits:0});
+  }
+
+  return fmt(v);
 }
 
 function cards(m){
-let a=m.entrenamiento||{},b=m.prueba||{};
-let clasificacion=m.tipo==='Clasificación';
-return `
-<div class="metricgrid">
-${Object.entries(a).map(([k,v])=>`<div class="metric"><span>ENTRENAMIENTO · ${metricLabel(k)}</span><b>${metricValue(k,v)}</b></div>`).join('')}
-${Object.entries(b).filter(([k])=>!['matriz_confusion','registros_por_cluster'].includes(k)).map(([k,v])=>`<div class="metric"><span>PRUEBA · ${metricLabel(k)}</span><b>${metricValue(k,v)}</b></div>`).join('')}
-</div>
-${clasificacion&&a.error!==undefined&&b.error!==undefined?`
-<div class="notice" style="margin-top:12px">
-<b>¿Cómo interpretar el error?</b><br>
-Entrenamiento: ${(a.error*100).toFixed(2)}% de los registros usados para aprender fueron clasificados incorrectamente.
-Prueba: ${(b.error*100).toFixed(2)}% de registros nuevos, que el modelo no utilizó para aprender, fueron clasificados incorrectamente.
-Un error de prueba menor suele indicar mejor capacidad de generalización.
-</div>`:''}
-${b.matriz_confusion?`<p class="muted" style="margin-top:10px"><b>Matriz de confusión (prueba):</b> ${JSON.stringify(b.matriz_confusion)}</p>`:''}
-${b.registros_por_cluster?`<p class="muted" style="margin-top:10px"><b>Distribución de grupos en prueba:</b> ${Object.entries(b.registros_por_cluster).map(([k,v])=>`Grupo ${Number(k)+1}: ${v}`).join(' · ')}</p>`:''}`;
+
+  let a=m.entrenamiento||{};
+  let b=m.prueba||{};
+  let clasificacion=m.tipo==='Clasificación';
+
+  return `
+    <div class="metricgrid">
+
+      ${Object.entries(a).map(([k,v])=>`
+        <div class="metric">
+          <span>ENTRENAMIENTO · ${metricLabel(k)}</span>
+          <b>${metricValue(k,v)}</b>
+        </div>
+      `).join('')}
+
+      ${Object.entries(b)
+        .filter(([k])=>!['matriz_confusion','registros_por_cluster'].includes(k))
+        .map(([k,v])=>`
+          <div class="metric">
+            <span>PRUEBA · ${metricLabel(k)}</span>
+            <b>${metricValue(k,v)}</b>
+          </div>
+        `).join('')}
+
+    </div>
+
+    ${clasificacion&&a.error!==undefined&&b.error!==undefined?`
+      <div class="notice">
+        <b>¿Cómo interpretar el error?</b><br>
+        Entrenamiento: ${(a.error*100).toFixed(2)}% de los registros usados
+        para aprender fueron clasificados incorrectamente.
+        Prueba: ${(b.error*100).toFixed(2)}% de registros nuevos fueron
+        clasificados incorrectamente.
+      </div>
+    `:''}
+
+    ${b.matriz_confusion?`
+      <div class="note">
+        <b>Matriz de confusión (prueba):</b>
+        ${JSON.stringify(b.matriz_confusion)}
+      </div>
+    `:''}
+
+    ${b.registros_por_cluster?`
+      <div class="note">
+        <b>Distribución de grupos en prueba:</b>
+        ${Object.entries(b.registros_por_cluster)
+          .map(([k,v])=>`Grupo ${Number(k)+1}: ${v}`)
+          .join(' · ')}
+      </div>
+    `:''}
+  `;
 }
 
 async function loadMetrics(){
-let el=document.getElementById('metrics');
-try{
-let r=await fetch(endpoint('/model-info'));
-let d=await r.json();
-if(!r.ok)throw Error(d.detail);
-el.innerHTML=`
-<div class="metricgrid">
-<div class="metric"><span>REGISTROS</span><b>${d.dataset.registros.toLocaleString('es-PE')}</b></div>
-<div class="metric"><span>VARIABLES DEL DATASET</span><b>${d.dataset.columnas}</b></div>
-<div class="metric"><span>DIVISIÓN DE DATOS</span><b>${d.division_datos.entrenamiento*100}% / ${d.division_datos.prueba*100}%</b></div>
-</div>
-<p class="muted" style="margin-top:12px">Entrenamiento registrado: ${d.fecha_entrenamiento||'fecha no disponible'} · Abandono en el dataset: ${d.dataset.porcentaje_abandono}%</p>
-<div class="modelmetrics">
-${Object.values(d.modelos).map(m=>`
-<div class="panel">
-<h3>${m.nombre}</h3>
-<p class="muted">${m.tipo} · ${m.objetivo}</p>
-<p class="muted" style="margin-top:8px">${m.caracteristicas||''}</p>
-<p class="muted" style="margin-top:5px"><b>Configuración:</b> ${m.configuracion||'Ver parámetros del entrenamiento.'}</p>
-${cards(m.metricas)}
-</div>`).join('')}
-</div>`;
-}catch(e){
-el.innerHTML=`<p class="muted">No se pudieron cargar las métricas: ${e.message}</p>`;
-}
+
+  let el=document.getElementById('metrics');
+
+  try{
+
+    let r=await fetch(endpoint('/model-info'));
+    let d=await r.json();
+
+    if(!r.ok) throw Error(d.detail);
+
+    el.innerHTML=`
+
+      <div class="metricgrid">
+
+        <div class="metric">
+          <span>REGISTROS</span>
+          <b>${d.dataset.registros.toLocaleString('es-PE')}</b>
+        </div>
+
+        <div class="metric">
+          <span>VARIABLES DEL DATASET</span>
+          <b>${d.dataset.columnas}</b>
+        </div>
+
+        <div class="metric">
+          <span>DIVISIÓN DE DATOS</span>
+          <b>${d.division_datos.entrenamiento*100}% / ${d.division_datos.prueba*100}%</b>
+        </div>
+
+      </div>
+
+      <p class="muted" style="margin-top:17px">
+        Entrenamiento registrado:
+        <b>${d.fecha_entrenamiento||'fecha no disponible'}</b>
+        · Abandono en el dataset:
+        <b>${d.dataset.porcentaje_abandono}%</b>
+      </p>
+
+      <div class="modelmetrics">
+
+        ${Object.values(d.modelos).map(m=>`
+
+          <div class="panel">
+
+            <h3>${m.nombre}</h3>
+
+            <p class="muted">${m.tipo} · ${m.objetivo}</p>
+
+            <p class="muted" style="margin-top:10px">
+              ${m.caracteristicas||''}
+            </p>
+
+            <div class="note">
+              <b>Configuración:</b>
+              ${m.configuracion||'Ver parámetros del entrenamiento.'}
+            </div>
+
+            ${cards(m.metricas)}
+
+          </div>
+
+        `).join('')}
+
+      </div>
+    `;
+
+  }catch(e){
+
+    el.innerHTML=`
+      <p class="muted">
+        No se pudieron cargar las métricas: ${e.message}
+      </p>
+    `;
+  }
 }
 
+/* ESTADO DE LA API */
+
 async function ping(){
-try{
-let r=await fetch(endpoint('/health'));
-if(!r.ok)throw Error();
-document.getElementById('apiStatus').textContent='● API conectada';
-}catch(e){
-document.getElementById('apiStatus').textContent='● API sin conexión';
-}
+
+  try{
+
+    let r=await fetch(endpoint('/health'));
+
+    if(!r.ok) throw Error();
+
+    document.getElementById('apiStatus').textContent='● API conectada';
+
+  }catch(e){
+
+    document.getElementById('apiStatus').textContent='● API sin conexión';
+  }
 }
 
 ping();
+
 </script>
 </body>
 </html>
+
 
